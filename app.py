@@ -41,5 +41,16 @@ def addhabits(habits):
         "lastDone":datetime.date.today()
     })
     savehabits(habits)
-    print(f"Habit ")
+    print(f"Habit '{habit_name}' added")
+
+def habitdone(habits):
+    print("Select Habit to Complete")
+    for i,habit in enumerate:
+        print(f"{i+1}.{habit['habit']}")
+    choice=int(input("enter a Number"))
+    if choice>=0 and choice <len(habits):
+        habits[choice] ["streak"]+=1
+        habits[choice] ["lastDone"]=datetime.date.today()
+        savehabits(habits)
+        print(f"Habit  ")
 
