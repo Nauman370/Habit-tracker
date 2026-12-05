@@ -5,15 +5,9 @@ from app import loadhabits, savehabits
 window = tk.Tk()
 window.title("Life Tracker")
 window.geometry("622x922")
-
 habit_real = loadhabits()
-
-window.columnconfigure(0, minsize=100)
-window.columnconfigure(1, weight=1)
-
 habit_scroll = tk.Scrollbar(window, orient="vertical")
-habits_list_1 = tk.Listbox(window, height=10, width=25, bg="grey", fg="brown", yscrollcommand=habit_scroll.set)
-var=tk.IntVar()
+habits_list_1 = tk.Listbox(window, height=175, width=225, bg="grey", fg="brown", yscrollcommand=habit_scroll.set)
 for h in habit_real:
     habit_row = (
         f"{h['habit']} streak is {h['streak']} last time it was completed on: {h['lastDone']}"
@@ -37,6 +31,23 @@ def add_habit_real():
     savehabits(habit_real)
     habits_list_1.insert(tk.END, habit_row)
     add_habit.delete(0, tk.END)
+    add_habit_to_box()
+var=tk.IntVar()
+habit_box=tk.LabelFrame(window,text="Lets Improve",width=250,height=125 , padx=12,pady=15)
+habit_button=tk.Checkbutton(habit_box,variable=var,onvalue=1,offvalue=0,)
+habit_button.config(bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
+habit_button.config(bitmap="error",width=10,height=1)
+habit_button.pack()
+habit_button.flash()
+
+def add_habit_to_box():
+        
+    habit_row = (
+        f"{h['habit']} streak is {h['streak']} last time it was completed on: {h['lastDone']}"
+    )
+    var=tk.IntVar()
+    check_button_new=tk.Checkbutton(habit_box,text=habit_row,variable=var,onvalue=1,offvalue=0,bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
+    check_button_new.pack(anchor="w",fill="x")
 
 add_habit = tk.Entry(window, text="Add your habit", font=("Helectiva", 16, "bold"))
 add_habit.pack(padx=5, pady=6)
@@ -69,14 +80,7 @@ habit_status = tk.Label(window, textvariable=added_status)
 
 addhabit_button.pack(padx=5, pady=6)
 habit_status.pack(padx=5, pady=1)
-habit_button=tk.Checkbutton(window,text="Complete your habit",variable=var,onvalue=1,offvalue=0,)
-habit_button.config(bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
-habit_button.config(bitmap="error",width=20,height=10)
-habit_button.pack(padx=40,pady=40)
-habit_button.flash()
-
 habits_list = tk.Label(window, text="Your Habits", font=("times", 25, "italic"))
 habits_list.pack(padx=7, pady=1,)
-habits_list_1.pack(padx=8,pady=1)
-
+habit_box.pack(anchor="nw")
 window.mainloop()
