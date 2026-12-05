@@ -1,7 +1,9 @@
 import tkinter as tk
+from ______ import app loadhabits, savehabits
 window=tk.Tk()
 window.title("Life Tracker")
 window.geometry("622x722")
+loadhabits()
 quotes_1=tk.StringVar()
 habit_scroll=tk.Scrollbar(window,orient="vertical")
 habits_list_1=tk.Listbox(window,height=20,width=25,bg="grey",fg="brown",yscrollcommand=habit_scroll.set)
@@ -20,13 +22,12 @@ added_status.set("")
 def print_habit():
     global show_habit
     show_habit=add_habit.get()
-    habits_list_1.config(text=show_habit)
+    habits_list_1.insert(0,show_habit)
 def buttonclicked():
     print("habit added")
     added_status.set("habit added")
     print_habit()
-    show_listbox=habits_list_1.insert(0,show_habit)
-    show_listbox.pack(pady=24)
+    habits_list_1.pack(pady=24)
 addhabit_button=tk.Button(window,text="Add your Habit",font=("helectiva",15,"bold"),command=buttonclicked,)
 addhabit_button.pack(pady=12)
 habit_status=tk.Label(window,textvariable=added_status)
