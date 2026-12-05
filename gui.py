@@ -12,11 +12,11 @@ for h in habit_real:
     habit_row = (
         f"{h['habit']} streak is {h['streak']} last time it was completed on: {h['lastDone']}"
     )
-    habits_list_1.insert(tk.END, habit_row)
 def clearingcsv():
     habit_real.clear()
     savehabits(habit_real)
-    habits_list_1.delete(0, tk.END)
+    for widgets in habit_box.winfo_children():    
+        widgets.destroy()
 
 def add_habit_real():
     real_habit = add_habit.get().strip()
@@ -29,25 +29,26 @@ def add_habit_real():
     }
     habit_real.append(newhabit)
     savehabits(habit_real)
-    habits_list_1.insert(tk.END, habit_row)
     add_habit.delete(0, tk.END)
-    add_habit_to_box()
+    add_habit_to_box(newhabit)
 var=tk.IntVar()
 habit_box=tk.LabelFrame(window,text="Lets Improve",width=250,height=125 , padx=12,pady=15)
 habit_button=tk.Checkbutton(habit_box,variable=var,onvalue=1,offvalue=0,)
-habit_button.config(bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
+habit_button.config(bg="grey",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
 habit_button.config(bitmap="error",width=10,height=1)
 habit_button.pack()
 habit_button.flash()
 
-def add_habit_to_box():
+def add_habit_to_box(habit_data):
         
     habit_row = (
-        f"{h['habit']} streak is {h['streak']} last time it was completed on: {h['lastDone']}"
+        f"{habit_data['habit']} streak is {habit_data['streak']} last time it was completed on: {habit_data['lastDone']}"
     )
     var=tk.IntVar()
     check_button_new=tk.Checkbutton(habit_box,text=habit_row,variable=var,onvalue=1,offvalue=0,bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
     check_button_new.pack(anchor="w",fill="x")
+for h in habit_real:
+    add_habit_to_box(h)
 
 add_habit = tk.Entry(window, text="Add your habit", font=("Helectiva", 16, "bold"))
 add_habit.pack(padx=5, pady=6)
