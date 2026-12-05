@@ -57,7 +57,7 @@ def var():
 habit_box = tk.LabelFrame(window, text="Lets Improve", width=250, height=125, padx=26, pady=15)
 habit_button = tk.Checkbutton(habit_box, variable=var, onvalue=1, offvalue=0)
 habit_button.config(bg="grey", fg="black", selectcolor="yellow", font=("Arial", 15), padx=8, pady=1)
-habit_button.config(text="Are u winning", width=15, height=3)
+habit_button.config(text="Are u winning?", width=15, height=3)
 habit_button.pack()
 habit_button.flash()
 
