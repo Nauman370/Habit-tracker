@@ -5,10 +5,10 @@ from tkinter import filedialog
 
 window=tk.Tk()
 window.title("Life Tracker")
-window.geometry("622x722")
+window.geometry("622x922")
 habit_real=loadhabits()
 habit_scroll=tk.Scrollbar(window,orient="vertical")
-habits_list_1=tk.Listbox(window,height=20,width=255,bg="grey",fg="brown",yscrollcommand=habit_scroll.set)
+habits_list_1=tk.Listbox(window,height=10,width=255,bg="grey",fg="brown",yscrollcommand=habit_scroll.set)
 for h in habit_real:
   habit_row = (
       f"{h['habit']} streak is {h['streak']} last time was {h['lastDone']}"
@@ -58,9 +58,10 @@ def print_habit():
     habits_list_1.insert(0,show_habit)
 addhabit_button=tk.Button(window,text="Add your Habit",font=("helectiva",15,"bold"),command=add_habit_real,)
 habit_status=tk.Label(window,textvariable=added_status)
+addhabit_button.pack(pady=8)
 habit_status.pack(pady=12)
 habits_list=tk.Label(window,text="Your Habits",font=("times",25,"italic"))
 habits_list.pack(padx=32,pady=25)
-habits_list_1.pack(pady=24)
+habits_list_1.pack(pady=28)
 window.mainloop()
 
