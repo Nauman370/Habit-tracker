@@ -31,21 +31,35 @@ def add_habit_real():
     savehabits(habit_real)
     add_habit.delete(0, tk.END)
     add_habit_to_box(newhabit)
-var=tk.IntVar()
+def var():
+    global var
+    var=tk.IntVar()
 habit_box=tk.LabelFrame(window,text="Lets Improve",width=250,height=125 , padx=12,pady=15)
 habit_button=tk.Checkbutton(habit_box,variable=var,onvalue=1,offvalue=0,)
 habit_button.config(bg="grey",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
 habit_button.config(bitmap="error",width=10,height=1)
 habit_button.pack()
 habit_button.flash()
-
+def reload_csv():
+    global habit_real
+    habit_real=loadhabits()
+    for widget in habit_box.winfo_children():
+        widget.destroy()
+    for h in habit_real:
+        add_habit_to_box(h)
 def add_habit_to_box(habit_data):
-        
+    def update_streak():
+        if var.get()==1:
+            habit_data["streak"]=int(habit_data["streak"])+1
+        else:
+            habit_data["streak"]=max(0,int(habit_data["streak"])-1)
+        savehabits(habit_real)
+        reload_csv()
     habit_row = (
         f"{habit_data['habit']} streak is {habit_data['streak']} last time it was completed on: {habit_data['lastDone']}"
     )
     var=tk.IntVar()
-    check_button_new=tk.Checkbutton(habit_box,text=habit_row,variable=var,onvalue=1,offvalue=0,bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),padx=8,pady=1)
+    check_button_new=tk.Checkbutton(habit_box,text=habit_row,variable=var,onvalue=1,offvalue=0,bg="purple",fg="black",selectcolor="yellow",font=("Arial",15),command=update_streak,padx=8,pady=1)
     check_button_new.pack(anchor="w",fill="x")
 for h in habit_real:
     add_habit_to_box(h)
